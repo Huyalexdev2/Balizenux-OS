@@ -1,0 +1,10 @@
+build/
+iso_root/
+balizenux.elf
+balizenux.iso
+/tmp/ovmf_vars.fd
+*.o
+*.d
+*.a
+*.iso
+*.elf
