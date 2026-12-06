@@ -1,0 +1,21 @@
+#ifndef _CXX_CSTDIO
+#define _CXX_CSTDIO
+#include <stdio.h>
+namespace std {
+using ::FILE;
+using ::fopen;
+using ::fclose;
+using ::fread;
+using ::fwrite;
+using ::printf;
+using ::fprintf;
+using ::sprintf;
+using ::snprintf;
+using ::puts;
+using ::putchar;
+using ::getchar;
+using ::fgets;
+using ::fputs;
+using ::fflush;
+}
+#endif

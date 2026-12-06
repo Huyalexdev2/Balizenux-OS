@@ -2,15 +2,14 @@ Balizenux-OS (Xmize Kernel)
 ===========================
 
 Balizenux-OS (Xmize Kernel) is a Unix-like operating system kernel built from
-scratch for x86_64 in C and Assembly. It boots via Limine over UEFI (OVMF)
-and runs on QEMU.
+scratch for x86_64 in C and Assembly.
 
 Quick Start
 -----------
 
-Build and run:
+Build:
 
-    make clean && make all && make run
+    make all
 
 See LICENSE for licensing details.
 

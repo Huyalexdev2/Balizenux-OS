@@ -1,0 +1,83 @@
+#ifndef _CXX_IOSTREAM
+#define _CXX_IOSTREAM
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+namespace std {
+
+struct ostream {
+    FILE *fp;
+    ostream &operator<<(const char *s) {
+        if (s) fputs(s, fp);
+        return *this;
+    }
+    ostream &operator<<(char c) {
+        fputc(c, fp);
+        return *this;
+    }
+    ostream &operator<<(int v) {
+        fprintf(fp, "%d", v);
+        return *this;
+    }
+    ostream &operator<<(long v) {
+        fprintf(fp, "%ld", v);
+        return *this;
+    }
+    ostream &operator<<(unsigned int v) {
+        fprintf(fp, "%u", v);
+        return *this;
+    }
+    ostream &operator<<(unsigned long v) {
+        fprintf(fp, "%lu", v);
+        return *this;
+    }
+    ostream &operator<<(const void *p) {
+        fprintf(fp, "%p", p);
+        return *this;
+    }
+    ostream &operator<<(ostream &(*fn)(ostream &)) {
+        return fn(*this);
+    }
+};
+
+struct istream {
+    FILE *fp;
+    istream &operator>>(int &v) {
+        char buf[64];
+        int i = 0;
+        int c = fgetc(fp);
+        while (c == ' ' || c == '\t' || c == '\n' || c == '\r') c = fgetc(fp);
+        while (c != EOF && c != ' ' && c != '\t' && c != '\n' && c != '\r' && i < 63) {
+            buf[i++] = (char)c;
+            c = fgetc(fp);
+        }
+        buf[i] = '\0';
+        v = atoi(buf);
+        return *this;
+    }
+    istream &operator>>(char *s) {
+        int i = 0;
+        int c = fgetc(fp);
+        while (c == ' ' || c == '\t' || c == '\n' || c == '\r') c = fgetc(fp);
+        while (c != EOF && c != ' ' && c != '\t' && c != '\n' && c != '\r') {
+            s[i++] = (char)c;
+            c = fgetc(fp);
+        }
+        s[i] = '\0';
+        return *this;
+    }
+};
+
+inline ostream &endl(ostream &os) {
+    fputc('\n', os.fp);
+    fflush(os.fp);
+    return os;
+}
+
+static ostream cout = { stdout };
+static ostream cerr = { stderr };
+static istream cin = { stdin };
+
+}
+#endif

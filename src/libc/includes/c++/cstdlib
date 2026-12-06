@@ -1,0 +1,18 @@
+#ifndef _CXX_CSTDLIB
+#define _CXX_CSTDLIB
+#include <stdlib.h>
+namespace std {
+using ::malloc;
+using ::calloc;
+using ::realloc;
+using ::free;
+using ::atoi;
+using ::atol;
+using ::strtol;
+using ::strtoul;
+using ::abs;
+using ::exit;
+using ::getenv;
+using ::system;
+}
+#endif

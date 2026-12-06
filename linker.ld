@@ -1,40 +1,37 @@
 OUTPUT_FORMAT(elf64-x86-64)
-ENTRY(kmain)
+ENTRY(_start)
+
+KERNEL_VIRT_BASE = 0xffffffff80000000;
+KERNEL_PHYS_BASE = 0x0000000000400000;
 
 PHDRS
 {
-    text    PT_LOAD FLAGS(5); /* R + X */
-    rodata  PT_LOAD FLAGS(4); /* R */
-    data    PT_LOAD FLAGS(6); /* R + W */
+    text    PT_LOAD FLAGS(5);
+    rodata  PT_LOAD FLAGS(4);
+    data    PT_LOAD FLAGS(6);
 }
 
 SECTIONS
 {
-    . = 0xffffffff80000000;
+    . = KERNEL_VIRT_BASE;
 
-    .text : {
+    .text : AT(ADDR(.text) - KERNEL_VIRT_BASE + KERNEL_PHYS_BASE) {
         *(.text .text.*)
     } :text
 
-    . += 0x1000;
+    . = ALIGN(0x1000);
 
-    .rodata : {
+    .rodata : AT(ADDR(.rodata) - KERNEL_VIRT_BASE + KERNEL_PHYS_BASE) {
         *(.rodata .rodata.*)
     } :rodata
 
-    . += 0x1000;
+    . = ALIGN(0x1000);
 
-    .limine_requests : {
-        KEEP(*(.limine_requests_start))
-        KEEP(*(.limine_requests))
-        KEEP(*(.limine_requests_end))
-    } :data
-
-    .data : {
+    .data : AT(ADDR(.data) - KERNEL_VIRT_BASE + KERNEL_PHYS_BASE) {
         *(.data .data.*)
     } :data
 
-    .bss (NOLOAD) : {
+    .bss (NOLOAD) : AT(ADDR(.bss) - KERNEL_VIRT_BASE + KERNEL_PHYS_BASE) {
         *(.bss .bss.*)
         *(COMMON)
     } :data
@@ -42,5 +39,6 @@ SECTIONS
     /DISCARD/ : {
         *(.eh_frame*)
         *(.note .note.*)
+        *(.comment*)
     }
 }

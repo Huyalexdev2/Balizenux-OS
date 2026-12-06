@@ -38,14 +38,32 @@ isr_stub_\vec:
 .endm
 
 ISR_NOERR 0
+ISR_NOERR 1
+ISR_NOERR 2
+ISR_NOERR 3
+ISR_NOERR 4
+ISR_NOERR 5
 ISR_NOERR 6
+ISR_NOERR 7
 ISR_ERR   8
+ISR_ERR   10
+ISR_ERR   11
+ISR_ERR   12
 ISR_ERR   13
 ISR_ERR   14
+ISR_NOERR 16
+ISR_ERR   17
+ISR_NOERR 18
+ISR_NOERR 19
 ISR_NOERR 32
 ISR_NOERR 33
+ISR_NOERR 36
 
 isr_common:
+    testq $3, 24(%rsp)
+    jz 1f
+    swapgs
+1:
     push %rax
     push %rbx
     push %rcx
@@ -81,5 +99,9 @@ isr_common:
     pop %rbx
     pop %rax
 
+    testq $3, 24(%rsp)
+    jz 2f
+    swapgs
+2:
     add $16, %rsp
     iretq
